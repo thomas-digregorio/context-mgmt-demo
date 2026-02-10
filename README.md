@@ -21,7 +21,7 @@ A demonstration of **Beacon Memory** (a learned memory token strategy) implement
 ## Results & Performance
 
 **Memory Efficiency vs. Context Length**
-![Memory Comparison](figures/memory_comparison.png)
+![Memory Comparison](figures/memory_vs_length.png)
 
 The graph above demonstrates how Beacon Memory scales efficiently (Green) compared to storing the Full Context (Blue), while maintaining the ability to retrieve information that Sliding Window (Orange) fails to access.
 
@@ -103,3 +103,4 @@ context_mgmt_demo/
 ├── tokenizer/          # BPE Tokenizer
 └── viz/                # Plotting Scripts
 ```
+

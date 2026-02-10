@@ -70,7 +70,6 @@ venv.bak/
 # Local data/models
 checkpoints/
 results/
-figures/
 data/raw/
 *.pt
 *.pth

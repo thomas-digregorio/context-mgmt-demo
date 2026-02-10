@@ -1,0 +1,53 @@
+# Project Configuration
+
+# Tokenizer Settings
+tokenizer:
+  type: "bpe"
+  vocab_size: 4096
+  min_frequency: 2
+
+# Model Settings
+model:
+  dim: 64
+  n_layers: 2
+  n_heads: 4
+  max_seq_len: 8192 # Absolute max pos embeddings
+  vocab_size: 4100 # Matches tokenizer (updated by runner)
+
+# RoPE Settings
+rope:
+  base_freq: 10000.0
+  scale: 1.0 # 1.0, 2.0, 4.0
+  scaling_type: "linear" # "linear", "ntk"
+
+# Beacon Memory Settings
+memory:
+  stride: 32       # Insert beacon every N tokens
+  tail_k: 64       # Keep last K tokens in KV cache
+  beacon_ratio: 1  # How many beacons per stride (usually 1)
+
+# Evaluation Settings
+eval:
+  lengths: [128, 256, 512, 1024, 2048, 4096, 8192]
+  needle_depths: [0.1, 0.5, 0.9]
+  modes:
+    - "full_context"
+    - "sliding_window"
+    - "beacon_memory"
+
+# Training Settings
+train:
+  epochs: 10
+  learning_rate: 3e-4
+  batch_size: 16
+  seq_len: 256 # Sequence length for training chunks
+  log_interval: 10
+
+# Paths
+paths:
+  corpus: "data/sec_corpus_10k.txt"
+  tokenizer_path: "results/tokenizer.json"
+  checkpoint_dir: "checkpoints/"
+  model_checkpoint: "checkpoints/model_epoch_10.pt" # New field
+  results_dir: "results/"
+  figures_dir: "figures/"
